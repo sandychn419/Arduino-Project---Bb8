@@ -1,0 +1,16 @@
+BB-8 HEAD v6.3 (NO SCREEN, NO-SOLDER BOARDS) - PRINT SETTINGS
+============================================================
+File to open: "Head v6.3 - Print Ready.3mf"  (all settings saved inside)
+Printer: Bambu P1S, 0.4 mm nozzle | Plate: Textured PEI | Filament: Bambu PLA Basic (only)
+Bambu Studio CLI slice (real): 3 h 58 min total (3 h 52 min model), 85.6 g of PLA   (v6.2: 3 h 56 min, 85.4 g)
+
+ON THE PLATE (1 plate): Base (seam face down, no supports, brim 4 mm), Dome (open rim down, tree supports
+inside from the plate, brim 4 mm), Retainer (3 walls, 40 % infill).
+Same tuned profile as v6.2: 0.16 mm layers (first 0.2), walls Base 3 / Dome 2 / Retainer 3, top 6 / bottom 5,
+gyroid infill 15 / 10 / 40 %, Arachne, seam BACK, tree supports from the plate only, XY/hole compensation 0.
+
+HOW TO PRINT: double-click the 3mf, load presets from the file if asked, check printer/plate/filament,
+don't move the parts, wash the plate, Slice plate -> Print. "Floating cantilever" warning on the Base can be
+ignored (short tray lips). No pause needed - magnets go in after printing.
+AFTER: peel brims, remove dome supports, clear the 2 mm mic hole and grille holes, check the USB-C notch in the
+base rim is clean (trim any stringing). Magnets 3x 10x3 N52 press in by thumb, each must ATTRACT Mast Cap v8.

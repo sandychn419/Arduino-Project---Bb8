@@ -1,0 +1,42 @@
+BB-8 HEAD v6.3 - DUPONT WIRING CHECKLIST (matches firmware BB8_Head_AI_NoScreen with NO code changes)
+=====================================================================================================
+Picture: "Head v6.3 - Dupont Wiring Map.png". Do the solder steps first (LiPo/switch/splices/BAT pads).
+Switch OFF and USB unplugged while you plug things in. Colours are a suggestion - use any, but write them down.
+The XIAO sits PINS-UP in the head, so its pin order is mirrored vs. the Seeed pinout picture: count from the USB end.
+XIAO edges (USB end first):  one row = D0 D1 D2 D3 D4 D5 D6 | other row = 5V GND 3V3 D10 D9 D8 D7.
+
+MIC  INMP441 (in the dome holder) - female-female jumpers, 20 cm (the dome lifts off with them attached)
+ [ ] VDD  -> XIAO 3V3    red      (3.3 V ONLY - never 5V / battery)
+ [ ] GND  -> XIAO GND    black
+ [ ] SCK  -> XIAO D0     yellow   (firmware I2S_SCK = D0)
+ [ ] WS   -> XIAO D1     green    (I2S_WS = D1)
+ [ ] SD   -> XIAO D2     blue     (mic data out -> I2S_SD = D2)
+ [ ] L/R  -> black FEMALE pigtail from splice S- (= GND -> LEFT channel, the slot the code reads)
+
+AMP  NULLLAB MAX98357A - use its own PH2.0-to-Dupont cable (plug the PH2.0 end into the amp first)
+ [ ] BCL  -> XIAO D8     (I2S_BCLK = D8)
+ [ ] LRC  -> XIAO D9     (I2S_LRC  = D9)
+ [ ] DIN  -> XIAO D10    (I2S_DOUT = D10)
+ [ ] V    -> red MALE pigtail from S+  (switched battery 3.0-4.2 V; NOT the XIAO 5V pin, which is dead on battery)
+ [ ] G    -> black MALE pigtail from S-
+     If the cable's Dupont ends turn out to be MALE pins: plug an F-F jumper onto each and run it to the XIAO pin,
+     and use F-F jumpers to join V/G to the male pigtails (the kit has F-F, M-F, M-M in 10 and 20 cm).
+ [ ] Speaker: your 40x28 mm 8 ohm speaker -> amp screw terminal + and - (polarity only matters for phase).
+     The kit's 4 ohm speaker is a spare - not used.
+ [ ] GAIN / SD: not broken out on this board -> onboard defaults (expected 9 dB, (L+R)/2 mono). Firmware sends
+     mono 16-bit, so this is fine. Nothing to wire.
+
+NOT USED: XIAO 5V pin, D3-D7, the switch's second outer leg.
+
+ROUTING IN THE HEAD (see "Head v6.3 - Layout Top View.png")
+ - XIAO jumpers stand straight up (14 mm housings) and bend inward over the base centre.
+ - Amp cable: PH2.0 end faces the XIAO - coil any slack in the gap between the amp and the LiPo.
+ - Mic jumpers drop from the dome holder (front-left) to the XIAO (front-right) - keep them away from the
+   speaker cone (back-left) and off the 3 skid bumps / seam.
+ - Pigtails and BAT wires lie flat; nothing may sit on top of the trays where the retainer fingers press.
+
+POWER-ON TEST (head open, on the bench)
+ [ ] Switch ON: XIAO power LED on. Plug USB-C (through the base-rim notch) to upload/monitor - needs a SLIM
+     USB-C plug (overmould <= 14 x 8 mm).
+ [ ] Serial monitor shows WiFi connect; speak -> mic level moves; reply plays from the speaker.
+ [ ] No sound: check DIN->D10, BCL->D8, LRC->D9 and that V/G are on S+/S-. Silence on mic: check L/R on GND.

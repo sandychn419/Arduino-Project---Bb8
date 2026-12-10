@@ -1,0 +1,6 @@
+# Secrets: WiFi passwords, API keys (never upload)
+config.h
+head_config.h
+
+# Mac junk
+.DS_Store

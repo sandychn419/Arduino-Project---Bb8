@@ -1,0 +1,25 @@
+BB-8 HEAD (NO SCREEN) - SETUP + HOW TO FIND THE HEAD'S IP
+=========================================================
+1. Open BB8_Head_AI_NoScreen.ino in the Arduino IDE (the head_config.h tab opens with it).
+2. In head_config.h, type in YOURSELF (don't send these to anyone / in chat):
+     WIFI1_SSID + WIFI1_PASSWORD  -> your phone hotspot (must be 2.4 GHz; on iPhone turn on "Maximize Compatibility")
+     GEMINI_API_KEY               -> from https://aistudio.google.com/apikey
+     OTA_PASSWORD                 -> any password you choose for wireless uploads
+     CHAT_MODEL / TTS_MODEL       -> check the names match what AI Studio lists today
+     BEEPS_ON                     -> 1 = beeps (default), 0 = silent
+3. Board: "XIAO_ESP32S3", Tools > PSRAM: "OPI PSRAM". Library needed: ArduinoJson (U8g2 is NOT needed).
+4. Upload over USB-C.
+
+FINDING THE HEAD'S IP (3 ways - any one works)
+  A) Easiest: in the BB-8 app use  http://bb8-head.local   (works on iPhone and most computers;
+     some Android phones don't support ".local" - then use B or C).
+  B) Serial Monitor: keep the head plugged into the computer by USB-C, open Tools > Serial Monitor,
+     set 115200 baud, press the XIAO's RESET button. You'll see:
+        [wifi] BB-8 head IP: 172.20.10.5      <- example
+     It repeats every 10 seconds for the first minute, so you won't miss it.
+  C) Phone hotspot's connected-devices list: Android: Settings > Hotspot > Connected devices -> "bb8-head".
+     (iPhone only shows a count, not IPs - use A or B on iPhone.)
+  Also: once the head is online, the app chat shows "BB-8 head online at <IP>".
+
+SOUND CUES (instead of the screen)
+  low beep = booting | rising chirp = WiFi OK, ready | short blip = listening | low double buzz = error (read the app chat)

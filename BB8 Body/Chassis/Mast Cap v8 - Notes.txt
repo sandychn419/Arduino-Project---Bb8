@@ -1,0 +1,91 @@
+BB-8 MAGNET MAST CAP v8  (4 mm lower, for the VEX 2.75 in wheels + adapter v2)     Nov 13, 2026
+(magnet cups updated Nov 16 for 16x8; Nov 30 for 12x5; Nov 30 evening for 3x 10x3 mm
+ discs stacked to 9 mm per cup; Dec 3 evening: cups widened to 10.50 mm; Dec 4 late:
+ cups opened to 10.70 mm after the 3-magnet fit test. Outer shape unchanged.)
+=============================================================================================
+Only the CAP changes. Mast Post, Deck, Base, everything else: unchanged. Same M3 x 16 bolt into the
+same captive nut in the post.
+
+WHAT CHANGED vs v7
+  - The whole cap is 4.0 mm lower. v7 just sat on the flat top of the post (no socket), so to go lower
+    v8 has a new 4 mm deep SLEEVE (16.3 mm bore, 2.4 mm wall) that slips over the top of the post.
+    The post top still presses against the cap at the same height, so the M3 x 16 reaches the nut
+    exactly like before. The sleeve also holds the cap sideways = firmer than v7.
+  - The sleeve also covers the post's nut slot, so the nut can't fall out.
+  - Magnet cups (updated Dec 4): 3 cups, each for a 9 mm stack of three 10 x 3 mm discs.
+    10.70 mm bore with a 0.4 mm entry chamfer, and 3 thin crush ribs that leave 10.40 mm across
+    the ribs. Same 37 mm circle, same 0.6 mm skin on top (toward the head), same rib length
+    and profile, loaded from below. A 3 mm hole is centered in each cup floor, through the
+    skin, so you can push a stack back out with a pin, paperclip, or small screwdriver.
+    The stack still sits on a 3.85 mm-wide ring around that hole, so a 10 mm magnet cannot
+    fall through, and the skin around the hole stays 0.6 mm thick (spacing and pull are
+    unchanged). The outside shape of the cap is unchanged, so shell clearances stay the same.
+    Why the change: a single-magnet test liked 10.50 mm, but in the real cap (deep cups, a
+    3-magnet stack) 10.50 mm was too tight. A new 3-magnet fit-test coupon with the same
+    depth, ribs and chamfer as these cups showed 10.7 is the tightest size that still goes
+    in by thumb and stays put. A little looseness is OK; a drop of CA glue is allowed as a
+    fallback if a cup is too loose. A 4-stack (12 mm) will still not fit: the two rear cups
+    only have about 9.0 mm of depth to the skin (the front cup has about 10.8 mm).
+
+MAGNETS
+  9x 10 x 3 mm neodymium disc magnets in the cap (3 stacked in each of 3 cups). The plain head uses
+  another 9, so 18 total. Grade can be N35-N52 (unmarked packs are fine).
+  Stack the 3 discs on the table first so they snap into a 9 mm cylinder, check that the marked face
+  will ATTRACT the head stack through about 8-10 mm of plastic, then press the whole stack in from
+  below as one block, marked face toward the skin (UP when the cap is on the robot). Do not insert
+  the discs one at a time - they can twist or slide sideways.
+  Press-in tip: start the stack straight in the chamfer at the mouth, then push evenly with your
+  thumb until it stops at the skin - it should slide in by hand and catch on the three ribs.
+  If a cup is a little loose, a drop of CA (super) glue in the cup is OK. If one is still tight,
+  scrape the ribs very lightly with a craft knife; do not drill the cup out.
+  To take a stack out: push from the 3 mm hole in the skin (the top of the cap, toward the
+  head) with a pin, paperclip, or small screwdriver, until the stack comes out the mouth.
+  The two rear cups are almost exactly 9 mm deep, so the bottom of the stack will sit nearly flush
+  with the underside - that is normal. The front cup is a little deeper; still press to the skin.
+  Do NOT use 12 mm, 16 mm or 15 mm magnets in this cap - they will not fit the 10.7 mm cups.
+
+PRINT  "Mast Cap v8 - Print Ready.3mf"  (P1S 0.4, PLA Basic, Textured PEI, 0.2 mm, 3 walls, 25 % gyroid)
+  ORIENTATION: the Print Ready 3mf already has the cap flipped so the curved OUTER face
+  (the side toward the head) sits on the bed, and the three magnet cups and the sleeve
+  open UPWARD. Leave it that way — do not rotate it back. If you slice the STL yourself,
+  rotate it 180 so the curved face is down and the cups face up; the STL file itself is
+  still stored sleeve-down (geometry only).
+  Short tree supports are used only under that curved outer face (about 0-6 mm tall).
+  They do not go into the magnet cups, the 3 mm push-out holes, the sleeve, or the bolt
+  hole — confirmed in the sliced G-code. Peel the supports off the outer face after
+  printing; that face hides against the shell once the cap is on the robot. 8 mm brim.
+  About 54 min 56 s to print (1 h 1 min including heat-up), 20.72 g including brim and
+  supports.
+  Combined plate in Downloads ("BB-8 Plain Head + Mast Cap v8 - Print Ready.3mf") is now
+  the head BASE + this cap only (no dome — you do not need to reprint the dome): about
+  1 h 36 min (1 h 42 min including heat-up), 48.61 g. The cap is in the same skin-down
+  orientation on that plate too.
+  After the print: peel the supports off the curved outer face, pull the brim, then press
+  the magnet stacks in from the open mouths (now facing you).
+
+CLEANING THE CAP YOU ALREADY PRINTED  (the one with tree supports in the cups and bolt hole)
+  You can try to save it, or just reprint with this 3mf — reprinting is cleaner.
+  If you clean it: let it cool, then pull the tree strands out of each cup from the open
+  mouth with tweezers or needle-nose pliers. Go slowly so you do not tear the 0.6 mm
+  floor or scrape the three ribs. Leftover bits can be pushed out toward the mouth with
+  a pin or paperclip through the 3 mm hole. For the bolt / sleeve bore, push a long
+  2.5 mm hex key, small screwdriver, or wooden skewer through from one end, and pick
+  loose strands with tweezers. Do not drill or ream the 16.3 mm sleeve or the M3 hole.
+
+FIT
+  Undo the M3 x 16 from the top, lift off the old cap, press cap v8 down over the post top (it should
+  slide on snugly; if it is too tight, tell me - the bore can open by 0.1 mm), refit the same M3 x 16.
+  Snug, not crushed.
+
+RESULTS (shell clearances unchanged - same outer cap shape; magnet pull recalculated Nov 30 evening
+  for 3-stacked 10x3 on both sides)
+  Cap gap to the shell at rest: 3.25 mm (2.54 worst case, 3.81 best) - today 2.28.
+  At the tilt stops: 1.9-2.1 mm (1.0-1.2 worst, 2.7-2.8 best) - today ~1.4 (same method).
+  Magnet pull, 3x 10x3 stacked in the cap AND in the head, through the real shell gap with VEX wheels:
+    rounded tyre (nominal): 174 gf (N35) to 260 gf (N52); mid-grade N42 about 215 gf.
+    flat tyre: 197-294 gf.  fully rounded tyre: 158-236 gf.
+  Plain head ~85-90 g -> safety factor about 1.8 (N35, worst tyre) to 3.3 (N52, flat tyre).
+  Wheel load stays well above half the chassis in the weak-grade cases, and around half the chassis
+  (~530 g) even with N52 (294 gf leaves ~236 g on the wheels), so the cap should not pin to the shell.
+  The head rides on the shell, the chassis rises 2.4-3.7 mm and the cap drops 4 mm, so the magnets end
+  up only 0.3-1.6 mm farther from the head than the original (pre-VEX) setup.

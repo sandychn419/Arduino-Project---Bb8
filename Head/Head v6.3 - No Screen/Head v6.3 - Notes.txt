@@ -1,0 +1,53 @@
+BB-8 HEAD v6.3 - NO SCREEN, NO-SOLDER BOARDS + LiPo   (v6.2 files untouched in /workspace/bb8/head_v6_2/)
+=============================================================================================================
+FILES (this folder: /workspace/bb8/head_v6.3/)
+  Head v6.3 - Print Ready.3mf ............ open + print this (P1S, PLA Basic, 0.4 nozzle, Textured PEI)
+  Head v6.3 - Base.stl / Dome.stl / Retainer.stl   (all 3 parts changed vs v6.2)
+  Head v6.3 - Layout Top View.png, - No Screen - Cutaway Render.png, - XIAO Section.png, - Plate Preview.png
+  Head v6.3 - Dupont Wiring Map.png + Dupont Wiring Checklist.txt
+  Head v6.3 - Solder Steps (LiPo + Switch only).txt
+  Head v6.3 - Print Settings.txt
+  _Head v6.3 - Base Settings.3mf ......... intermediate (untuned) - ignore.   src/ = generator + checks
+  Mast Cap v8: unchanged, print it from /workspace/bb8/mast_cap_v8/ (Mast Cap v8 - Print Ready.3mf).
+
+WHAT CHANGED vs v6.2
+  XIAO: new pocket at the front-right base rim (az -50 deg), board sits PINS-UP (components/USB receptacle down,
+        resting on the pocket floor) so the pre-soldered header pins + 14 mm female Dupont housings stand straight
+        up with free space above. 21.6 x 18.4 mm cavity (board 21 x 17.8). USB-C notch through the base rim
+        (3.4 mm wide + plug-overmould room 14 mm) - plug in from outside with the head lifted off. Antenna slot
+        under the inner end. Retainer finger presses mid-board BETWEEN the pin rows (no arm/peg near any socket).
+  AMP:  new tray for the NULLLAB board, 40.5 x 24.5 mm (photo-estimated board ~38.4 x 22.5 -> ~1 mm per side),
+        between the speaker and the XIAO; both end walls lowered so the PH2.0 plug (XIAO side) and screw terminal
+        (speaker side) are free. Retainer finger presses the board's middle strip.
+  MIC:  dome holder rebuilt: board seats 2.15 mm off the wall so the solder tips of the pre-soldered header clear;
+        4.4 mm boss still seals the 2 mm sound hole; header + jumpers point inward (room for 14 mm housings + bend).
+  RETAINER: bars re-routed (90 deg spoke moved off the amp terminal / speaker wires; new cross-bar + brace for the
+        XIAO and amp fingers). Still the same 3 M3 bolts, no glue/tape.
+  UNCHANGED: LiPo tray, switch tray + rim slot, speaker tray + grille, mic hole position, 3x 10x3 magnet cups
+        (10.15 mm, 0.6 mm floor), smooth closed front, outside shape, skid bumps, seam ring, Mast Cap v8 fit.
+        Only 6.3 mm3 is removed from the outside (the USB-C notch, in the base rim, hidden in the shell).
+  CHECKS (src/check63.py): all parts watertight single bodies; 0 overlap base/dome/retainer; part keep-outs
+        (boards, headers, Dupont housings + bend, USB plug, PH2.0 plug, terminal, mic tips) clear everything
+        except the intended ~1 mm finger presses. Finger forces: LiPo 203/215 gf, speaker 111/132, switch 118,
+        amp 78, XIAO 67 gf; PLA strain <= 1.9 %.
+
+WEIGHT + MAGNET HOLD (estimate - weigh your finished head and re-check)
+  Plastic: same as v6.2 (parts 61.8 cm3 vs 61.9).  Electronics: about +9 g (XIAO + mic headers ~1.6 g, bigger
+  NULLLAB board ~+2.8 g, its PH2.0 cable ~+2 g, Dupont jumpers/pigtails vs soldered wires ~+2.5 g).
+  Head v6.3 ~130 g (v6.2 ~121 g).
+  Mast Cap v8 with stacked 15x5 + 15x3 (15x8) + VEX wheels: 233 / 206 / 187 gf (flat / rounded / round tyre)
+    -> safety factor 1.8 / 1.6 / 1.45  (v6.2 on today's wheels was 2.0).
+  Without the 15x3 (15x5 only): 177 / 156 / 141 gf -> 1.36 / 1.2 / 1.08 = too low, keep the 15x3 stack.
+
+FIRMWARE COMPATIBILITY (BB8_Head_AI_NoScreen, no code changes)
+  Mic I2S: SCK D0, WS D1, SD D2, 32-bit LEFT slot -> mic L/R must go to GND. Mic on 3V3 only.
+  Amp I2S: BCLK D8, LRC D9, DIN D10, 16-bit mono -> fine with the amp's default (L+R)/2 mode.
+  Power: XIAO from the LiPo via BAT pads; amp V from switched battery (3.0-4.2 V, in MAX98357A spec);
+  XIAO 5V pin is dead on battery - not used. No battery-sense pin is used by the code.
+  Choose the MAX98357A option on the NULLLAB listing (the listing also mentions an NS4168 variant).
+
+NOT VERIFIED (measure when parts arrive)
+  NULLLAB board size, hole positions, and whether its cable ends are female (if male, use F-F jumpers);
+  its GAIN/SD defaults (expected 9 dB / (L+R)/2); XIAO PCB thickness + USB receptacle height (pocket assumes
+  board rests on the receptacle); U.FL antenna position; your speaker's thickness/lead length; your USB-C cable
+  plug must be slim (overmould <= 14 x 8 mm) to reach through the rim notch.

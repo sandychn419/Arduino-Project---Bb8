@@ -1,0 +1,59 @@
+BB-8 MAGNET CUP FIT TEST  (3-magnet stack)                    Dec 4, 2026
+================================================================================
+A small coupon with 5 cups, so you can try a STACK OF THREE 10 x 3 mm
+magnets (9 mm tall) in a few slightly different hole sizes and tell me
+which one is best. Every cup has a 5 mm hole in the floor so you can
+always push the stack back out with a pencil.
+
+Each cup is the same as the Mast Cap v8 cups, copied from the cap
+design:
+  - 9.01 mm deep (the same as two of the three cap cups; the third cap
+    cup is a little deeper only because the shell is taller there, but
+    the ribs still only rub on the 9 mm stack)
+  - ribs 8.46 mm long, starting after the mouth chamfer and stopping
+    0.15 mm short of the floor (the same profile as the cap)
+  - 0.4 mm chamfer at the mouth so the stack can start straight
+  - 3 thin crush ribs, 0.15 mm inward, so across the ribs is always
+    0.30 mm smaller than the bore
+  - a 5 mm hole through the floor, centered. The magnets are 10 mm
+    across, so they cannot fall through; the floor ring around the hole
+    is about 2.7-3.0 mm wide.
+
+The five sizes, left to right:
+
+    bore          10.5 (current v8)      10.6      10.7      10.8      10.9
+    across ribs   10.2                   10.3      10.4      10.5      10.6
+
+The number under each cup is the bore in millimetres. 10.5 is the size
+already in the Mast Cap v8 and the Head - Plain base. The single-magnet
+test liked 10.5, but in the real cap (deep cups, a 3-magnet stack) 10.5
+felt too tight. This coupon tests the real cup, not a shallow one.
+
+PRINT  "Magnet Fit Test - Print Ready.3mf"  in Downloads
+  Bambu P1S, 0.4 mm nozzle, Bambu PLA Basic, Textured PEI.
+  The 3mf is already set: 0.2 mm layers, 2 walls, 15 % gyroid, 3 mm brim,
+  no supports. About 9 minutes 17 seconds to print (15 minutes 31 seconds
+  including heat-up), 3.05 g including the brim. Peel the brim off
+  before you test.
+
+HOW TO TEST
+  1. Stack THREE 10 x 3 mm discs so they are 9 mm tall.
+  2. Start the stack straight in the chamfer and press it in with your
+     THUMB only - no tools, no twisting - until it sits on the floor
+     (flush or just below the rim).
+  3. Flip the coupon over and shake it gently. The stack should not
+     fall out. If it drops out, that size is too loose.
+  4. Push the stack back out from underneath, through the hole in the
+     floor, with a pencil (or a small hex key). Then try the next size
+     with the same three magnets.
+
+WHAT TO TELL ME
+  Which is the tightest size that still goes in with your thumb and
+  stays put when you flip and shake? Also say how 10.5 (the current
+  cap) felt with the three-magnet stack. If none of them is quite
+  right, say so (for example "10.7 is still tight, 10.8 falls out").
+
+  A little looseness is OK - we would rather have a stack that goes in
+  by hand and stays put than one you have to force. If a cup is a
+  little loose on the real cap later, a drop of CA (super) glue is
+  allowed as a fallback.

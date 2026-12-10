@@ -1,0 +1,8 @@
+# CAD Source requirements. Tested on Python 3.9 (the Mac's built-in python3) and 3.13 on Linux.
+# Works with Python 3.9 - 3.12 on macOS (Apple Silicon and Intel); wheels exist for all of these.
+numpy==2.0.2
+trimesh==4.12.2
+manifold3d==3.5.5
+matplotlib==3.9.4    # only used for the engraved text on the Magnet Fit Test (bundled DejaVu font)
+networkx==3.2.1      # trimesh needs a graph library
+rtree==1.4.1         # trimesh ray/intersection queries used by the fit-test report

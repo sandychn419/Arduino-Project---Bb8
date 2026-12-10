@@ -1,0 +1,230 @@
+BB-8 DRIVE CHASSIS (hamster drive)  -  Assembly notes, v6 (TT MOTOR HOLES FIXED, ALL JOINTS = M3 BOLT + NUT, HM-10 ON THE DECK, LOOSER NUT FITS)
+=======================================================================================
+Fits inside: Body Hemisphere Bottom / Top - Joints (inner diameter 212.6 mm, inner radius 106.3 mm).
+No heat-set inserts and no self-tapping screws anywhere. Every joint is an M3 bolt through a 3.4 mm hole
+into a standard M3 hex nut (5.5 mm across flats, 2.4 mm thick) held in a 5.9 mm hex pocket (v4 size, restored in v6) or a 6.2 x 3.2 mm captive slot (v5/v6; v4 was 5.9 x 2.8).
+Generators: src/drive_chassis.py, src/magnet_mast.py, src/build_plate_v3.py, src/hm10_deck.py, src/build_plate_v4.py, src/build_v5_parts.py, src/build_plate_v5.py, src/nut_test.py.
+Checks: src/verify_v4.py, src/support_check_v5.py, src/nut_walls.py -> previews/v5_support_check.txt, previews/v5_nut_walls.txt
+Video: "Drive Chassis - Final Assembly Video.mp4" (1080p, ~4 min, follows the steps below).
+
+PRINTED PARTS  (all on one plate: "Drive Chassis - Print Ready v6.3mf", P1S, ~4 h 52 min, ~146 g PLA)
+  Drive Chassis - Base.stl            79.5 x 73.6 x 74 mm  ~78 g  flat bottom on the bed, NORMAL supports, 5 mm brim
+  Drive Chassis - Battery Tray.stl    62.5 x 59 x 15 mm    ~16 g  floor down
+  Drive Chassis - Deck.stl            108 x 81.5 x 20 mm   ~31 g  flat side down (nut pockets on the bed side)  [v4: HM-10 cradle]
+  Drive Chassis - L298N Bracket.stl   50 x 50 x 30 mm      ~13 g  shelf down, flange up (nut pockets on the bed side)
+  Drive Chassis - Magnet Mast Post.stl 16 x 16 x 86 mm     ~12 g  UPSIDE-DOWN (top on the bed), 5 mm brim, 2 walls / 15 %
+  Drive Chassis - Magnet Mast Cap.stl  50 x 50 x 26 mm     ~30 g* neck down, dome up, 3 mm brim, 2 walls / 15 %
+  (* full-density estimate; less at 2 walls / 15 %)
+  Drive Chassis - Magnet Mast.stl     assembled reference only (do not print)
+  Support blockers are on every bolt hole, nut pocket and nut slot, plus the HM-10 pockets and sleeve (47 blockers).
+  Sliced check (Bambu Studio CLI, G-code aligned to the parts): 79 key features checked, 0 with support inside.
+  v4 also re-centres the Base's blockers: in the v3 file they sat ~1.3 mm off the Base mesh, which let ~73 mm of
+  support into the right motor shaft hole. That is fixed in v4. Use the v4 plate; v3 is kept for reference.
+
+WHAT CHANGED IN v6  (only the Base geometry changed; Deck/Post as in v5 except the hex pockets, see 3)
+  1) Base, TT motor holes. Checked against the DAGU DG01D-A130 drawing (SparkFun), the handsontec drawing and the
+     Innerscene CAD model: 2 x dia 3 through holes, 17.5 apart, centred on the shaft line, 31.8 from the gearbox nose
+     = 20.6 from the shaft. The v5 Base was wrong in two ways: the hole pair was set 20.1 from the shaft AND the motor
+     plate was drawn in a skewed frame (the "across" axis was 110 deg to the motor axis instead of 90), so the printed
+     holes sat 17.6 and 23.6 mm from the shaft and only 16.4 mm apart across - ~3 mm off each. v6 puts both at exactly
+     20.6 mm, 17.5 apart, square to the motor.
+  2) Motor tab screw dropped. The nose lug is mid-thickness (~8 mm off the plate) with a 2.8 mm hole, so no M3 can
+     reach a nut there. The tab hole, its nut pocket and the push-out window are gone (plate solid there, 5 mm).
+     2x M3x30 per motor is the standard TT mount and is enough.
+     The lower-rear motor nut pocket (both sides) was partly covered by the rear rib (0.4 mm in v4, 0.9 mm after the
+     hole move): it is re-cut, with a clear hex entry path through the rib corner so the nut drops straight in.
+  3) HEX nut pockets back to the v4 size (they fitted): 5.9 across flats x 2.6 deep - Base motor plates (4), Base keel
+     counterbores (2), Deck UNO (4) and HM-10 (2), L298N Bracket (4; the Bracket is identical to v4).
+     The RECTANGULAR side slots stay loosened: 6.2 x 3.2 with 0.5 mm lead-in flare + 2 mm push-out channels (v4: 5.9 x
+     2.8): Base 4 tower deck-bolt slots + 2 bracket slots, Deck mast lock-screw slot, Mast Post cap-bolt slot.
+  4) UNO screws are now M3x14 (M3x12 only just reached through the nut with a 1 mm washer).
+  5) L298N board: measure the hole spacing first. The bracket is drilled 36.6 mm square; boards are sold with
+     36.6-38 mm. 36.6-37.2 fits as is. If yours is bigger, open the 4 bracket holes to 3.8-4 mm or use M2.5 screws.
+  Wheels: standard yellow TT wheel (66 mm tyre, 26.6 wide) touches the shell with ~0.5 mm tyre squeeze at 45 deg, and
+  clears the Base (2.9 mm), Deck (2.9 mm), Bracket (7.1 mm) and Tray (13.6 mm).
+  Files: "Drive Chassis - Print Ready v6.3mf" (all 6 parts, ~4 h 51 min, ~147 g) and "Drive Chassis - Reprint Changed
+  Parts v6.3mf" (Base, Deck, Magnet Mast Post: ~3 h 35 min, ~104 g). Already have v4-era Battery Tray, L298N Bracket
+  and Magnet Mast Cap prints? Keep them - they are unchanged; print only the reprint plate.
+
+WHAT CHANGED IN v5 (looser M3 nut fits; 4 parts changed: Base, Deck, L298N Bracket, Magnet Mast Post)
+  Nut used: M3 hex DIN 934, 5.5 mm across flats (AF), ~6.0-6.35 mm across corners, 2.4 mm thick.
+                                 v4                    v5
+  Side-loaded captive slots      5.9 wide x 2.8 thick  6.2 wide x 3.2 thick, + 0.5 mm 45 deg lead-in flare at the entrance
+  Hex pockets (all)              5.9 AF x 2.6 deep     6.2 AF x 2.9 deep
+  Keel counterbores              5.9 AF based          6.2 AF based (same layout)
+  Slot width is 6.2, not 6.3: the slot must stay narrower than the nut's corner size (6.35 nominal, as low as
+  6.01 on some nuts) or the nut can spin in the slot while you tighten. Print the Nut Fit Test first (below).
+  Push-out access (new) so a stuck nut can be pushed out with a 1.5-2 mm hex key, rod or paperclip:
+  - Mid and rear towers: a 2 mm channel joins the back ends of each pair of deck-bolt slots, and another joins the
+    two bracket slots. Remove one nut, then push the other out through the channel.
+  - Motor plates: the pocket nearest the plate end (tab pocket) now opens to the end in a 3 mm window (also
+    removes a v4 0.1 mm knife edge there). The nut cannot pass through the window.
+  - Deck mast socket: 2 mm hole up from the deck underside into the lock-screw nut slot. A small local pad on
+    the +x side of the socket keeps the wall around the wider slot at ~1 mm.
+  - Magnet mast post: 2 mm channel from the far side of the cap-bolt nut slot to the post surface.
+  Unchanged: every hole position, all 3.4 mm holes, the HM-10 cradle, the outer shape and bounds of every part,
+  clearances to the shell (Base 6.0, Bracket 6.2 mm), the 4.0 mm mast top gap, all print orientations. Battery Tray
+  and Magnet Mast Cap are unchanged (no nut features).
+  Thinnest walls next to the nut features (v5): ~1.1 mm at most pockets, 0.8-0.9 mm at the motor tab-pocket windows
+  and where the mid-tower bolt holes meet the slots, 0.95 mm between the mast slot and the bore. The keel counterbores
+  have a 0.1 mm feather edge right at the bed where the tilted bore exits (the same in v4, harmless).
+  Files: "Drive Chassis - Print Ready v5.3mf" (all 6 parts, ~4 h 44 min, ~146 g) and "Drive Chassis - Reprint
+  Changed Parts v5.3mf" (Base, Deck, L298N Bracket, Magnet Mast Post: ~3 h 52 min, ~116 g). Supports are blocked from
+  every hole, pocket, slot and push-out channel (checked against the sliced G-code). v2, v3 and v4 kept for reference.
+
+NUT FIT TEST (print this first: "Nut Fit Test.3mf", ~11 min, ~5 g, no supports)
+  45 x 22 x 7 mm coupon, 3 cells labelled -0.1 / 0 / +0.1:
+    -0.1: slot 6.1 x 3.1, pocket 6.1 AF x 2.8      0: slot 6.2 x 3.2, pocket 6.2 AF x 2.9 (= v5)
+    +0.1: slot 6.3 x 3.3, pocket 6.3 AF x 3.0
+  Each cell has a side slot entering from the front edge (M3 hole through it, 2 mm push-out hole at the back) and a
+  hex pocket on the underside (M3 hole through it). Test with your nuts and an M3 bolt:
+  - The nut should slide into the slot by hand and line up with the hole, and must NOT turn when you tighten the bolt.
+  - In the pocket, the nut should press in with a finger and not spin.
+  If "0" is right, print v5 as is. If only "+0.1" (or only "-0.1") fits well, tell me and I'll shift SLOT_W/SLOT_T and
+  NUT_AF/NUT_DEP in src/drive_chassis.py by that amount and rebuild.
+
+WHAT CHANGED IN v4 (only ONE part changed: the Deck)
+  HM-10 (ZS-040) Bluetooth module cradle added to the rear-left of the Deck (+y side, behind the UNO), all printed in
+  one piece with the deck, the same print orientation:
+  - A wing plate (x -38..+6, y 19..41) with a 16.0 mm wide pocket. The PCB sits on 2.5 mm ledges and 1.2 mm rails.
+  - A short sleeve over the antenna end (inner height 4.2 mm). The board slides in antenna-first and stops at x = +4.
+    The antenna points forward, 10 mm from the UNO, far from the motors, the L298N and the bolts.
+  - 2 M3 holes (3.4 mm) at (-26.5, 20.1) and (-26.5, 39.9), each with a 5.9 AF x 2.6 mm hex pocket on the bed side.
+    The bolts sit just outside the PCB edges, and their 7 mm nylon washers clamp the board edges (1.35-1.85 mm
+    overlap). No tape, no glue.
+  - A window under the board for parts on its underside. The header end is open, so Dupont jumpers plug straight on.
+  - A wheel relief at the outer rear corner keeps the deck edge 6.0 mm from the left tyre (estimated envelope).
+  All 16 original deck holes and slots, the UNO standoffs, the mast socket and the switch hole are unchanged.
+  The mast top gap stays at 4.0 mm. Fits boards 15.5 mm wide and up to ~43 mm long (open header end).
+
+WHAT CHANGED PER JOINT (v2 -> v3)
+  Motor -> motor plate (x2)       unchanged design: 3.4 holes + nut pockets on the inside face (pockets now 5.9 AF).
+  Deck -> mid + rear towers (4)   heat-set inserts -> 3.4 holes + side-loaded captive-nut slots 3.5 mm under the
+                                  tower tops (slots open to the tower side faces).
+  L298N bracket -> rear tower (2) heat-set inserts -> 3.4 holes + captive-nut slots 3.5 mm behind the tower's back
+                                  face (open to the tower side faces).
+  Battery tray -> keel (2)        heat-set inserts -> 3.4 holes + hex nut counterbores coaxial with the bolt, opening on
+                                  the keel underside (push the nut in from below). Keel widened 24 -> 26 mm.
+  L298N -> bracket (4)            2.8 self-tap pilots -> 3.4 through holes + hex pockets under the shelf.
+                                  Wire/zip slots moved 5 mm back so they no longer cut into the pockets.
+  UNO R4 -> deck (4)              2.8 self-tap pilots -> 3.4 through holes + hex pockets under the deck.
+  Mast post -> deck socket (1)    2.8 pilot -> 3.4 radial hole + nut slot in the socket wall (drops in from the top,
+                                  the post shoulder covers it). Socket boss 18 -> 19 mm dia.
+  Mast cap -> mast post (1)       heat-set insert -> 3.4 hole + side-loaded captive-nut slot 4.5 mm below the post top.
+  NEW: power switch               6.4 mm hole in the deck at (-15, 0) for a mini toggle (its own M6 nut on top).
+  Unchanged: mast top gap 4.0 mm to the shell, the 4 magnet pockets (10.5 mm dia x 3.2 mm deep), all clearances
+  (Base 6.0, Tray 7.0, Bracket 6.2, Motors 10.6, Batteries 11.1, L298N 11.7, UNO 29.8 mm to the shell).
+
+BILL OF MATERIALS
+  Screws (M3, socket head DIN 912 or pan head, steel) and nuts (M3 hex DIN 934):
+    QTY  SCREW     NUTS  WHERE
+     4   M3 x 30    4    motor gearbox ears -> motor plates (2 per motor; head on the wheel side)
+     4   M3 x 12    4    L298N -> bracket standoffs (nuts in the pockets under the shelf)
+     4   M3 x 14    4    UNO R4 -> deck standoffs (nuts in the pockets under the deck)  [v6: was M3x12]
+     2   M3 x 10    2    L298N bracket flange -> rear tower (captive slots)
+     2   M3 x 10    2    battery tray -> keel, from inside the tray (keel counterbores)
+     4   M3 x 10    4    deck -> mid + rear towers (captive slots)
+     1   M3 x 8     1    mast post lock screw (+x side of the socket, onto the peg's flat)
+     1   M3 x 16    1    mast cap -> mast post (head under the centre magnet)
+     2   M3 x 8     2    HM-10 clamp screws -> deck (nuts in the pockets under the wing)  [v4]
+    TOTAL 24 screws (4x M3x30, 1x M3x16, 4x M3x14, 4x M3x12, 8x M3x10, 3x M3x8) + 24 M3 nuts.  Buy a few spares.
+  Washers: 6x M3 nylon washers 7 mm OD (4 under the UNO screw heads, 2 clamping the HM-10), 2x M3 steel washers 7 mm OD
+           (tray bolts).
+  Electronics:
+    1x Arduino UNO R4 (Minima or WiFi)
+    1x L298N dual H-bridge module (43 x 43 mm; measure the hole spacing: 36.6-37.2 mm fits, else open the bracket holes to 3.8-4 mm or use M2.5)
+    2x yellow TT gear motor 1:48, dual shaft   +  2x TT wheel 65 mm
+    2x 9V PP3 battery  +  2x 9V snap clip with leads
+    1x mini toggle switch, SPST/SPDT, 6 mm threaded bushing (MTS-101/102 style) with its nut
+    6x male-female jumper wire 20 cm (L298N control pins -> UNO header)
+    2x male-male jumper 20 cm (L298N GND -> UNO GND, switch -> UNO VIN) + ~40 cm hook-up wire, heat-shrink
+    1x HM-10 BLE module on a ZS-040 style breakout (6-pin header: STATE, VCC, GND, TXD, RXD, EN/BRK)  [v4]
+    4x female-female or male-female jumper 20 cm (to suit the HM-10 header pins -> UNO header)  [v4]
+    1x 1 kOhm + 1x 2 kOhm resistor (2k = two 1k in series) for the RXD voltage divider, + heat-shrink  [v4]
+  Other: 4x 10 x 3 mm disc magnets (N35-N52) for the mast cap; ~60 g ballast (lead sinkers or steel shot in epoxy);
+         2x 12 mm hook-and-loop straps (or 2x zip ties 4.8 x 200); ~10x 2.5 mm zip ties; CA gel or 5-min epoxy.
+  Tools: 2.5 mm hex key (or a screwdriver for pan heads), small flat screwdriver (screw terminals), pliers, tweezers
+         (nuts), soldering iron (switch leads only). If the TT gearbox holes are too tight for M3, drill them 3.0 mm.
+
+ASSEMBLY ORDER (same as the video)
+  1. Pre-load nuts in the Base: 4 into the tower side slots, 2 into the rear-tower side slots, 2 pushed up into the
+     keel counterbores from below. v5 slots are looser and have a lead-in flare; a stuck nut can be pushed out through the 2 mm channel. If a nut won't stay in its slot, drop it in just before its bolt goes in
+     (a screwdriver tip or tweezers holds it in line). No tape is needed.
+  2. Motors (v6 hole positions): 2 nuts into the pockets on the INSIDE face of each plate. Gearbox on the outside face (stub through the
+     11 mm hole, nub in the 6.5 mm hole, motor body pointing BACKWARDS). 2x M3x30 per motor (no tab screw).
+  3. Ballast: ~60 g in the rear pocket, lock with a zip tie (do this before the bracket covers it).
+  4. On the bench: 4 nuts into the pockets under the bracket shelf, L298N on the standoffs, 4x M3x12.
+  5. Bracket flange against the back of the rear tower, 2x M3x10 into the nuts from step 1.
+  6. Battery tray against the keel, 2x M3x10 + washers from inside the tray into the keel nuts.
+  7. Snap clips on, batteries in (terminals at the back), straps through the grooves and wall notches.
+     9V #1 (+y side, robot's left) = MOTORS.  9V #2 (-y side, robot's right) = ARDUINO.
+  8. Wiring 1 (see below): motors -> OUT1-4, 9V #1 -> L298N 12V / GND.
+  9. On the bench: 4 nuts into the pockets under the deck, UNO on the standoffs (USB-C to the robot's right),
+     4x M3x12 with nylon washers. Toggle switch up through the 6.4 mm hole, its nut on top. Solder the switch leads.
+     HM-10 (still on the bench, deck upside-down is easiest for the nuts): 2 nuts into the hex pockets under the
+     wing. Turn the deck over, slide the HM-10 in component-side up, ANTENNA END FIRST, into the sleeve until it stops.
+     2x M3x8, each with a nylon washer, down through the holes beside the PCB edges into the nuts. Snug only: the
+     washers clamp the board edges; don't crush the PCB. Plug 4 jumpers onto VCC, GND, TXD, RXD (leave STATE and EN
+     free). Solder the 1k / 2k divider inline on the RXD lead (see wiring) and heat-shrink it.
+     Lower the deck onto the towers (wires up through the slots), 4x M3x10 into the tower nuts.
+ 10. Wiring 2: common ground, the 6 control wires, 9V #2 via the switch to VIN. Then the 4 HM-10 jumpers (see
+     wiring): run them forward along the deck top, round the front of the mast, to the UNO. Tie the bundle at the
+     zip slot (-35, +15) so it can't touch the left wheel.
+ 11. Mast post: drop 1 nut into the slot in the socket wall, push the peg fully in (flat towards +x), M3x8 lock screw.
+ 12. Mast cap: 1 nut into the side slot near the post top, cap on, M3x16 from the top.
+ 13. Magnets: glue 4x 10x3 mm into the cap pockets (CA gel / epoxy). All must ATTRACT the head magnets (test first).
+     Glue the centre one last; it covers the M3x16 head.
+ 14. Wheels onto the outer shafts.
+ 15. Set the chassis into the bottom hemisphere, wheels down. Fit the top hemisphere and the head before driving.
+
+WIRING AND PIN MAP
+  Right motor -> L298N OUT1 / OUT2       Left motor -> L298N OUT3 / OUT4   (swap a pair if a wheel runs backwards)
+  9V #1 red  -> L298N 12V (VS)           9V #1 black -> L298N GND
+  COMMON GROUND: L298N GND -> UNO GND  (required)
+  9V #2 red  -> toggle switch -> UNO VIN 9V #2 black -> UNO GND
+  ENA -> D5 (PWM)   IN1 -> D4   IN2 -> D7      (right motor, channel A)
+  ENB -> D6 (PWM)   IN3 -> D8   IN4 -> D12     (left motor,  channel B)
+  Pull off the ENA / ENB jumpers (or there is no speed control). Keep the 5V-EN jumper ON.
+  Never connect the L298N 5V pin to the UNO while the UNO has its own battery.
+  The switch only switches the Arduino. Unplug the 9V #1 snap to turn the motors off (or fit a second switch).
+  Code: analogWrite(5, speedR); digitalWrite(4, fwd); digitalWrite(7, !fwd);  same with 6 / 8 / 12 for the left.
+  HM-10 BLUETOOTH (v4):
+    HM-10 VCC -> UNO 5V            (the ZS-040 board has its own 3.3 V regulator)
+    HM-10 GND -> UNO GND           (use the GND next to AREF on the digital header; both power-header GNDs are in use)
+    HM-10 TXD -> UNO D0 (RX)       direct
+    HM-10 RXD <- UNO D1 (TX)       via a divider: D1 -> 1 kOhm -> RXD, and RXD -> 2 kOhm -> GND  (5 V -> ~3.3 V)
+    STATE and EN/BRK not connected.
+  UNO R4 (Minima and WiFi): "Serial" is the USB port and "Serial1" is the hardware UART on D0/D1. So use
+    Serial1.begin(9600);   (HM-10 default 9600 baud)  and keep Serial for USB debugging. Nothing on D0/D1 blocks USB
+    uploads on the R4.
+  Logic-level caveat: the HM-10 TXD is 3.3 V. The R4's RA4M1 at 5 V specifies a HIGH input as >= 0.8 x VCC (4.0 V),
+    so 3.3 V on D0 is below spec. It usually works, but it is not guaranteed. If you see garbled or missing bytes,
+    put a BSS138 bidirectional level shifter (3.3 V <-> 5 V) between the HM-10 TXD/RXD and D0/D1. It then replaces
+    the divider.
+
+!! 9 V PP3 WARNING
+  A PP3 holds only ~400-600 mAh, and much less under motor load. Two TT motors draw ~150-250 mA each running and
+  >1 A stalled, and the L298N drops ~2 V. Expect short run times and fading torque on the motor battery.
+
+BALANCE / STABILITY
+  With 60 g of ballast the CoG is 53.2 mm below the sphere centre, 1.6 mm below the wheel-centre line (only just
+  stable in pitch). The mast adds weight high up, so WITH THE MAST FITTED THE CHASSIS'S PITCH STABILITY RELIES ON
+  THE HEAD MAGNETS: the magnetic pull through the top shell is what holds it level. Always drive with the top
+  hemisphere and head on, and accelerate gently. The mast can never touch the shell: the chassis itself would touch
+  first (at ~10.5 deg nose-down / 8.75 deg nose-up), and the mast still has 0.4 / 1.2 mm left at those angles.
+  v4 (HM-10): the wing, module, screws, washers, nuts and jumpers add ~15 g, mostly high and to the left. Estimated
+  CoG shift is +1.4 mm up, +0.8 mm left and 0.4 mm back, which leaves the CoG only ~0.2 mm below the wheel-centre line.
+  Recommended: add 10-15 g more ballast in the rear pocket (70-75 g total) to bring the margin back to ~0.8-1.1 mm.
+  The head magnets still provide the real pitch stability.
+
+NOTES / COMPROMISES
+  - Captive side slots are used where the far side of a joint cannot be reached (inside the towers, behind the rear
+    tower face, inside the mast post). The keel nuts go in from the underside of the Base.
+  - The motor M3x30 heads sit on the gearbox face next to the wheel hub, the same as in v2.
+  - Tight UNO hole next to the header: if a socket head hits the header, use a low pan/button head there.
+  - v4: the wheel and motor clearances near the HM-10 wing use an ESTIMATED 65 mm wheel envelope (the motor/wheel
+    models are not available). The deck edge has 6.0 mm to the estimated left tyre. Check by hand on the first
+    assembly: spin the left wheel and look for any rub.
+  - v4: over the wheel relief, the outer PCB edge sits on its rail only (no outer ledge there). The washer clamp
+    holds it; don't overtighten.
+  - v4: the HM-10 header pins point backwards out of the open end; leave ~10 mm free behind it for the Dupont housings.

@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "BB-8 Pocket Pilot",
+    "slug": "bb8-pocket-pilot",
+    "version": "1.0.0",
+    "orientation": "default",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "dev.sandeep.bb8pocketpilot",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Connect to your BB-8 drive Arduino over its Wi-Fi network.",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true,
+          "NSExceptionDomains": { "192.168.4.1": { "NSExceptionAllowsInsecureHTTPLoads": true } }
+        }
+      }
+    },
+    "android": {
+      "package": "dev.sandeep.bb8pocketpilot",
+      "permissions": ["android.permission.ACCESS_LOCAL_NETWORK"]
+    },
+    "plugins": [
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }],
+      ["llama.rn", { "enableEntitlements": false, "enableOpenCLAndHexagon": false }],
+      ["expo-speech-recognition", {
+        "microphonePermission": "Listen when you tap the Speak button.",
+        "speechRecognitionPermission": "Turn your spoken BB-8 instructions into text on your phone."
+      }]
+    ]
+  }
+}

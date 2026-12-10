@@ -1,0 +1,157 @@
+BB-8 HEAD - PLAIN   (working chassis + magnets, no electronics)        Nov 30, 2026
+(cups opened to 10.70 mm Dec 4, same as Mast Cap v8, after the 3-magnet fit test)
+===================================================================================
+This is a simple head that follows the mast by magnets and slides on the ball.
+There are no boards, no speaker, no screen and no wiring.
+
+ONE MAGNET SIZE for the head and the mast cap
+---------------------------------------------
+  Use the 10 x 3 mm neodymium DISC magnets that are arriving this week
+  (axially magnetised: the flat faces are N and S). Grade may be unmarked
+  (N35 to N52 is fine).
+
+  3 magnets stacked in each cup (a 9 mm tall stack). 3 cups in the cap +
+  3 cups in the head = 18 magnets total.
+
+  Why a stack of 3, not one 10x3 and not a stack of 4:
+  - A single 10x3 in each cup only pulls about 60-76 gf. That is too weak
+    for this 8 mm-thick shell; the head would fall off.
+  - Three stacked 10x3 (same as one 10 x 9 mm magnet) on BOTH sides pulls
+    about 158-294 gf, depending on magnet grade and how rounded the VEX
+    tyres are. With a slightly rounded tyre: about 174 gf (N35) to 260 gf
+    (N52). Mid-grade N42 is about 215 gf.
+  - The plain head weighs about 85-90 g, so even the weakest case (N35,
+    fully rounded tyre, 158 gf) still holds with a safety factor of about
+    1.8. Stronger grades are about 2.1-3.3. That is the same kind of hold
+    we wanted from the 12x5 plan.
+  - The chassis weighs about 530 g. Even N52 on a flat tyre (294 gf) leaves
+    about 236 g on the wheels, so the cap should not pin itself to the shell.
+  - A 4-stack (12 mm) would be a bit stronger, but it will not fit in the
+    mast cap: the two rear cups only have about 9 mm of room up to the thin
+    skin. So we stay at 3 per cup.
+
+  Cups (updated Dec 4, same as the mast cap): 10.70 mm bore, 0.4 mm entry
+  chamfer, and 3 thin crush ribs that leave 10.40 mm across the ribs.
+  Same depth and rib profile as the cap. A 3 mm hole is centered in each
+  cup floor, through the 0.6 mm skin, so you can push a stack back out
+  with a pin, paperclip, or small screwdriver. The stack still sits on a
+  3.85 mm-wide ring around that hole, so a 10 mm magnet cannot fall
+  through, and pull is unchanged. The holes come out on the underside of
+  the head (the side that faces the ball), not on the bumps; they are
+  small and sit in the 0.6 mm gap, so they should not snag if you sand
+  the bumps as usual.
+  A single-magnet test liked 10.50, but a 3-magnet stack in the real
+  deep cups was too tight; the 3-magnet fit test showed 10.7 goes in by
+  thumb and stays put. A little looseness is OK; a drop of CA glue is
+  allowed as a fallback if a cup is too loose.
+
+  Do not put 12x5, 16x8 or 15x8 magnets in these cups - they will not fit.
+
+FILES
+  Head - Plain - Print Ready.3mf ........ head only (base + dome)
+  Head - Plain - Base.stl / Dome.stl .... single parts if you want them
+  Mast Cap v8 is in BB8 Body/Chassis/
+  One-plate file (head BASE + cap only; no dome):
+    Downloads/BB-8 Plain Head + Mast Cap v8 - Print Ready.3mf
+
+PRINT  (Bambu P1S, 0.4 mm nozzle, Bambu PLA Basic, Textured PEI)
+  The 3mf is already set: 0.2 mm layers, 3 walls, 15 % gyroid, 4 mm brim.
+  Base: no supports (seam face on the bed, bumps in the air).
+  Dome: tree supports, build-plate only (blockers keep the 3 nut slots clean).
+  Combined plate in Downloads is now the head BASE + mast cap only
+    (no dome — you do not need to reprint the dome). About 1 h 36 min
+    (1 h 42 min including heat-up), 48.61 g. The cap on that plate is
+    skin-side down so the cups and bolt hole stay free of support.
+  Older combined times of ~4 h / 103 g were for base + dome + cap.
+  Head-only plate: about 2 h 58 min (3 h 5 min including heat-up), 80.77 g.
+  Mast Cap v8 (in Chassis/ and on the combined plate): 0.2 mm, 3 walls,
+  25 % gyroid, 8 mm brim. Printed skin-side down (cups and sleeve open
+  up) so short tree supports stay under the curved outer face only —
+  none in the cups, 3 mm holes, sleeve, or bolt hole.
+  Cap-only plate: about 55 min (1 h 1 min including heat-up), 20.72 g.
+
+HARDWARE
+  3x  M3 x 25 bolts  +  3x M3 nuts     (dome to base)
+  1x  M3 x 16 bolt                     (mast cap onto the post)
+  18x 10 x 3 mm neodymium disc magnets (3 stacked in each of 6 cups)
+
+HOW IT GOES TOGETHER
+  1. Pull any support bits out of the dome and the mast cap. Check the 3
+     nut slots are clear. Lightly sand the 3 skid bumps on the underside
+     of the base (400 -> 800 grit). These bumps are what slides on the ball.
+
+  2. STACK FIRST, then check polarity, then press.
+       On the table, stack 3 discs into a 9 mm tall cylinder. They should
+       SNAP together face to face (N to S). If two faces push apart, flip
+       one disc. Make all 6 stacks the same way.
+
+       Polarity: take one cap stack and one head stack, and hold them with
+       about 8-10 mm of plastic or cardboard between them (the shell is
+       8 mm thick). The faces that PULL toward each other are the ones that
+       must face each other through the shell: cap stack, marked face UP
+       (toward the head); head stack, marked face DOWN (toward the cap).
+       Mark that face on every stack. All 6 must match.
+
+       Press each stack in as ONE BLOCK. Do not drop the discs in one at
+       a time - they can twist, flip, or slide sideways in the cup.
+       Press-in tip: start the stack straight in the chamfer at the mouth,
+       then push evenly with your thumb until it stops at the thin skin -
+       it should slide in by hand and catch on the three ribs. If a cup is
+       a little loose, a drop of CA (super) glue in the cup is OK.
+       To take a stack out: push from the 3 mm hole in the floor (on the
+       underside of the head, the side that faces the ball) with a pin,
+       paperclip, or small screwdriver, until the stack comes out the
+       mouth on the inside. Do not pry on the skid bumps.
+
+       Before you press in the last stacks, hold the cap and the head
+       near each other (or on the shell) and check that they ATTRACT. If
+       they repel, flip the remaining stack (or pop out the wrong one and
+       flip it) before you finish.
+
+  3. Mast cap: press 3 stacks in from below, marked face toward the thin
+     skin (UP when the cap is on the robot). The two rear cups are almost
+     exactly 9 mm deep, so the bottom of the stack will sit nearly flush
+     with the underside - that is normal. The front cup is a little
+     deeper; still push the stack all the way to the skin. Then put the
+     cap on the mast post and fit the M3 x 16 from the top, snug, not
+     crushed.
+
+  4. Head base: press 3 stacks into the 3 cups from the inside, marked
+     face DOWN (toward the bumps / the ball). Push each stack down to
+     the floor of the cup.
+
+  5. Drop 1 M3 nut into each of the 3 slots in the dome.
+  6. Set the dome on the base. The shallow ring on the front of the dome
+     is only a paint guide for BB-8's eye - it can face any way you like
+     while you line up the 3 bolt holes. The seam ring on the base is
+     the landing for the dome.
+  7. Drive 3x M3 x 25 up from under the base into the nuts. Snug only.
+  8. Optional: paint the eye in the ring (black circle, about 20 mm) and a
+     smaller dot off to the side if you want. Paint BEFORE you rely on the
+     magnets, and keep paint off the bumps and the seam.
+
+USE
+  Put the top half of the ball on the chassis, set the head on top, and it
+  should snap to the centre over the mast. If it REPELS, one stack is the
+  wrong way - pop that stack out as a block and flip it.
+
+  The finished head should weigh about 85-90 g (printed parts + 9 magnets
+  in the head + 3 bolts). If it feels loose on the ball, tell me the
+  weight and the magnet grade if you have it, and we can re-check. If the
+  wheels slip or the chassis feels like it is being lifted, also tell me.
+
+RISKS
+  - The cup should hold the stack with the three ribs alone. A little looseness
+    is OK; if a stack can fall out, a drop of CA (super) glue in that cup is
+    allowed. If a cup is still tight, scrape the ribs very lightly with a
+    craft knife; do not drill it out. A printed PLA rim can break if you
+    force it or twist the stack.
+  - Stack the 3 discs first and press them in as one block. Inserting them
+    one at a time, they can repel sideways, flip, or end up with mixed
+    polarity.
+  - Check attraction before the last stacks go in.
+  - The two rear cap cups are only about 9 mm deep (just enough for the
+    stack). If your discs are a little thicker than 3 mm each, the stack
+    may sit a hair proud under the cap. That is OK - it still clears the
+    post. Still push until it stops at the skin.
+  - Do not mix in 12x5, 16x8 or 15x8 magnets.

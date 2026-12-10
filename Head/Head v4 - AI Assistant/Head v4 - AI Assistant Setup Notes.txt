@@ -1,0 +1,108 @@
+BB-8 HEAD v4 - AI ASSISTANT  (replaces the v2/v3 head plans; those folders are untouched)
+===========================================================================================
+You talk to BB-8 from the phone app (type, or hold "Hold to talk" and speak into the head's mic).
+BB-8 answers out loud from the speaker in its head, its eyes animate on the OLED, and the chat shows in the app.
+
+IDEA (from the video "How to make an AI Chatbot with face on any ESP32S3", TechTalkies)
+  The video uses an ESP32-S3 + INMP441 mic + MAX98357A amp + speaker + 128x64 OLED and flashes the open-source
+  "xiaozhi-esp32" firmware (built in VS Code + ESP-IDF, cloud server xiaozhi.me, wake word e.g. "Jarvis") with the
+  "Face-for-Xiaozhi" eyes add-on. Same parts here, but our firmware is plain Arduino so that:
+    - you can chat from the BB-8 app (xiaozhi has no simple way for our web app to send it text),
+    - you upload it from the Arduino IDE (and over WiFi, see OTA) instead of the ESP-IDF toolchain,
+    - it uses Google Gemini with a FREE API key.
+  Trade-off: no always-listening wake word - you press "Hold to talk" in the app (more reliable on a rolling robot
+  with motor noise anyway).
+
+HOW THE WIFI WORKS
+  The AI needs internet. The UNO's own BB8-Drive network has none, so for AI mode:
+    phone hotspot (or home WiFi)  <-- UNO joins it (serves the drive app, same as before)
+                                  <-- head joins it (talks to Gemini over the internet, and to the app)
+    Phone browser: drive commands -> UNO (unchanged);  chat -> head (http://bb8-head.local).
+  If the hotspot is missing the UNO falls back to BB8-Drive automatically: driving works, chat doesn't.
+  iPhone hotspot tip: Settings > Personal Hotspot > turn on "Maximize Compatibility" (2.4 GHz; the UNO and the
+  ESP32 can't use 5 GHz). Android: set the hotspot band to 2.4 GHz.
+
+PARTS (shopping list)
+  Seeed Studio XIAO ESP32S3 (with 8 MB PSRAM; comes with a WiFi antenna) - brain: WiFi, mic + speaker audio,
+        built-in LiPo charger + USB-C. PSRAM is needed to hold the recorded voice and the spoken reply. (~$8)
+        (Not the XIAO ESP32C3 from v2/v3 - it has no PSRAM and only one I2S.)
+  INMP441 I2S MEMS microphone module (round, 6 pins) - hears you. (~$3)
+  MAX98357A I2S amplifier breakout - drives the speaker straight from the digital audio. (~$4)
+  Speaker 8 ohm 2-3 W, 40 x 28 mm rectangular ("2840") - BB-8's voice. (~$3)
+  1.3" I2C OLED 128x64, 4 pins (SH1106; a 0.96" SSD1306 also works, set OLED_IS_SH1106 0) - the eye/face. (~$5)
+  3.7 V LiPo 803040 1000 mAh with JST-PH 2.0 plug + protection board - power (same size as the v3 plan). (~$7)
+  SS12D00 slide switch - power on/off.  JST-PH 2.0 pigtail, 26-28 AWG wire, heat-shrink.
+  Fasteners: 3x M3x25 + 3 nuts (dome -> base), 2x M3x10 + 2 nuts (OLED clamp).
+  Magnets: 8x 10x3 mm N52 (2 stacked in each of the 4 pockets) - the head is heavier now (~200 g).
+  No longer needed from v3: the 5 mm LED and 220 ohm resistor (the XIAO ESP32C3 can be kept for another project).
+
+RUNTIME
+  Estimate: ~110 mA average (WiFi on, screen on, occasional speech; speech peaks ~0.4-0.6 A) -> about 7-8 hours on
+  1000 mAh. The XIAO charges at ~100 mA, so a full charge takes many hours - charge overnight.
+
+WIRING (see Head v4 - Wiring Diagram.png)
+  Mic INMP441:  VDD -> 3V3 (NOT 5V),  GND -> GND,  L/R -> GND,  SCK -> D0,  WS -> D1,  SD -> D2
+  OLED:         VCC -> 3V3,  GND -> GND,  SDA -> D4,  SCL -> D5
+  Amp MAX98357A: LRC -> D9,  BCLK -> D8,  DIN -> D10,  GAIN & SD not connected,
+                 VIN -> battery + after the switch,  GND -> battery -  (the XIAO's 5V pin is dead on battery)
+  Speaker -> amp screw terminal (+ / -).
+  Power: LiPo + -> switch MID; switch A -> XIAO BAT+ pad (and amp VIN); LiPo - -> XIAO BAT- pad (and amp GND).
+  Plug the antenna into the XIAO's small U.FL socket (press until it clicks).
+
+PRINT  (Head v4 - Print Ready.3mf: Base + Dome + OLED Clamp on one P1S plate; PLA Basic 220 C, Textured PEI 55 C, 0.2 mm)
+  Base: flat top down, no supports.  Dome: rim down, tree supports from the plate only (inside of the dome top);
+  support blockers on the eye window, mic pocket, clamp bolts and nut slots.  Clamp: flat, no supports.
+  Estimate ~4.5 h, ~135 g (not sliced here - Bambu Studio will show the exact numbers).
+
+ASSEMBLY
+  1. Magnets: press 2 stacked magnets into each base pocket; every one must ATTRACT the mast magnets.
+  2. Base pockets (from the top): XIAO (front-left, USB-C reachable with the dome off), LiPo (big pocket, right side), MAX98357A (back-right),
+     speaker cone UP (back-left, under the grille holes), switch in the rim slot at the back.
+  3. Dome: push the mic module into its round holder on the inside wall (front-left), sound hole facing the 2 mm hole.
+     OLED: drop 2 M3 nuts into the slots under the eye bosses (from the dome's rim), lay the OLED glass-first
+     against the window (header pins at the top), put the clamp over it and drive 2x M3x10 from inside.
+  4. Leave enough wire (~12 cm) between dome parts and base parts so the dome can be lifted off.
+  5. 3 nuts into the dome lug slots, dome on (eye at the front), 3x M3x25 from below.
+
+ACCOUNTS / KEYS / COST
+  Google account -> https://aistudio.google.com/apikey -> "Create API key" (free tier, no card needed).
+  Paste it into BB8_Head_AI/head_config.h (GEMINI_API_KEY). The free tier has rate limits (a few requests per
+  minute/day per model - fine for a demo); Google may use free-tier data to improve its products, so don't say
+  private things to BB-8. Paid use would cost fractions of a cent per answer. Never share/post head_config.h.
+
+UPLOAD - UNO (Bb8 app/BB8_Drive)  [backup of the old files: Bb8 app/Backup before AI head/]
+  1. config.h: WIFI_MODE -> WIFI_MODE_HOME, HOME_SSID / HOME_PASSWORD = your hotspot. (Keep WIFI_MODE_AP if you only
+     want to drive.)  Library Manager: install "ArduinoGraphics" (for the scrolling address; optional).
+  2. Upload BB8_Drive.ino over USB as before. At power-on the matrix scrolls the address (e.g. 172.20.10.3) twice.
+
+UPLOAD - HEAD (first time over USB)
+  1. Arduino IDE: Boards Manager -> "esp32 by Espressif Systems" (if not installed already).
+     Library Manager -> install "U8g2" (by oliver) and "ArduinoJson" (by Benoit Blanchon).
+  2. Open Head v4 - AI Assistant/BB8_Head_AI/BB8_Head_AI.ino. Edit head_config.h: WIFI1_SSID/PASSWORD (same hotspot),
+     GEMINI_API_KEY, and change OTA_PASSWORD to your own.
+  3. Tools > Board > esp32 > "XIAO_ESP32S3".  Tools > PSRAM > "OPI PSRAM"  (important!).
+     Tools > Partition Scheme > "Default with spiffs (3MB APP/1.5MB SPIFFS)" (needed for wireless uploads).
+  4. Select the USB port, Upload. If it won't connect: hold B (BOOT), tap R (RESET), release B, upload again.
+  5. The OLED shows "BB-8 head online", its IP and bb8-head.local for 4 s, then the eyes.
+
+WIRELESS (OTA) UPLOADS FOR THE HEAD - after the first USB upload
+  1. Your computer must be on the SAME WiFi as the head (join the phone hotspot with the laptop). Head switched on.
+  2. Arduino IDE: Tools > Port > Network ports > "bb8-head at 172.20.10.x" (wait ~10-20 s for it to appear;
+     restart the IDE if it doesn't).
+  3. Click Upload; type the OTA_PASSWORD when asked. The OLED shows "Updating...", then the head restarts.
+  If the network port never shows: some school/home networks block it; use the IP-based port or USB.
+  Keep ArduinoOTA in every version you upload, or the next upload must be over USB again.
+  The UNO R4 WiFi: the Arduino IDE has no WiFi upload for it. Wireless updates are only possible through
+  Arduino Cloud (account + a "Thing" sketch; free plan limits) or a third-party OTA library - not worth it here.
+  Keep using USB for the UNO (it is easy to reach in the body; the AI head is the part that's hard to reach).
+
+TEST
+  1. Turn on the hotspot (2.4 GHz). Power the UNO; note the scrolled address. Switch the head on; eyes appear.
+  2. Phone (on the hotspot): open http://<UNO address>, tap "Tap to start", drive a little - works as before.
+  3. Tap "Chat". Top of the panel: green dot "BB-8: ready". (Red "offline"? type the head's IP into "head at".)
+  4. Type "hello, who are you?" -> Send. Eyes "think" (dots), then BB-8 speaks; the answer appears in the chat.
+  5. Hold "Hold to talk", say a question, let go. The panel shows what BB-8 heard and its answer.
+  Problems: "API key problem" -> check GEMINI_API_KEY; "Too many requests" -> free limit, wait a minute;
+  "No WiFi" on the OLED -> wrong hotspot name/password or 5 GHz hotspot; silence -> check amp VIN/GND and the
+  speaker volume (SPEAKER_VOLUME, 0-100); robotic/garbled voice -> Tools > PSRAM must be "OPI PSRAM".
+  Serial Monitor (115200, USB) prints every step.

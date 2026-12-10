@@ -1,0 +1,56 @@
+BB-8 CAPSTONE CAD  (made Dec 8, 2026)
+========================================
+
+WHAT IS IN HERE
+  STEP Solids/   one solid body per printed part (opens in Fusion 360 as a solid), plus
+                 'BB-8 - Final Assembly (printed parts).step' with every part placed as on the robot
+                 (2 wheel adapters + 2 clamp collars). Units: mm.
+  Multiviews/    one drawing sheet per part: front / top / right (third angle) + isometric,
+                 overall sizes in mm, material PLA, title block.
+  Renders/       Cutaway (shell cut open so the chassis shows), Exploded (labelled), Closed.
+
+HOW THE STEP FILES WERE MADE
+  From the current STLs in the project (same MD5 as on this Mac today). Flat areas were merged
+  into single faces and real cylinders / spheres / cones were fitted where the mesh allowed, so
+  holes and shells are true round faces, not triangles. Some small features stay as flat facets
+  (lead-in chamfers, twist-lock ramps, skid bumps, nut-slot flares).
+  Each part STEP is stored in the SAME position/orientation as its STL (print orientation).
+  The Mast Post's M3 x 0.5 thread is modelled as a plain 2.5 mm tap-drill hole, 9.5 mm deep
+  (use Fusion's Thread tool on it if you want the thread shown). Everything else is unchanged.
+
+CHECKS (each STEP re-opened after writing)
+  part                                               valid  solids faces  volume vs STL 
+  Body Hemisphere Top - Joints                       yes    1      2201   +0.78%
+  Body Hemisphere Bottom                             yes    1      840    +0.73%
+  Drive Chassis - Base                               yes    1      2021   -0.01%
+  Drive Chassis - Deck                               yes    1      128    +0.02%
+  Drive Chassis - Battery Tray v2                    yes    1      74     -0.01%
+  Drive Chassis - L298N Bracket v2                   yes    1      127    +0.03%
+  Drive Chassis - Magnet Mast Post                   yes    1      220    +0.07%  (vs threaded STL +0.19%)
+  Magnet Mast Cap v8                                 yes    1      246    +0.09%
+  Head - Plain - Base                                yes    1      1937   +0.11%
+  Head - Plain - Dome                                yes    1      439    +0.05%
+  TT to VEX Wheel Adapter v2 (slim) - Adapter        yes    1      62     +0.06%
+  TT to VEX Wheel Adapter v2 (slim) - Clamp Collar   yes    1      27     -0.03%
+  Bounding boxes match the STLs within 0.05 mm (shells within 0.16 mm: a true sphere is a
+  hair bigger than the faceted STL, which is also why the two shells are +0.7-0.8% in volume).
+
+SOURCE FILES (latest versions, project folder)
+  Body Hemisphere Top - Joints                       <- BB8 Body/Body Hemisphere Top - Joints.stl
+  Body Hemisphere Bottom                             <- BB8 Body/Body Hemisphere Bottom.stl
+  Drive Chassis - Base                               <- BB8 Body/Chassis/Drive Chassis - Base.stl
+  Drive Chassis - Deck                               <- BB8 Body/Chassis/Drive Chassis - Deck.stl
+  Drive Chassis - Battery Tray v2                    <- BB8 Body/Chassis/Drive Chassis - Battery Tray v2.stl
+  Drive Chassis - L298N Bracket v2                   <- BB8 Body/Chassis/Drive Chassis - L298N Bracket v2.stl
+  Drive Chassis - Magnet Mast Post                   <- BB8 Body/Chassis/Drive Chassis - Magnet Mast Post.stl
+  Magnet Mast Cap v8                                 <- BB8 Body/Chassis/Magnet Mast Cap v8.stl
+  Head - Plain - Base                                <- Head/Head - Plain/Head - Plain - Base.stl
+  Head - Plain - Dome                                <- Head/Head - Plain/Head - Plain - Dome.stl
+  TT to VEX Wheel Adapter v2 (slim) - Adapter        <- BB8 Body/Chassis/TT to VEX Wheel Adapter v2 (slim).stl  (body 1 of 2)
+  TT to VEX Wheel Adapter v2 (slim) - Clamp Collar   <- BB8 Body/Chassis/TT to VEX Wheel Adapter v2 (slim).stl  (body 2 of 2)
+
+NOT INCLUDED (not current printed parts)
+  Magnet Fit Test, TT to VEX Adapter v2 - Fit Test (test coupons), M3 Driver (tool),
+  Head v6.3 (older head), Sandeep-Adapter-Updated.3mf (old one-off).
+  Purchased parts (TT motors, VEX wheels, boards, magnets, bolts) are not in the STEP files;
+  the renders show the motors and wheels as simple gray/black stand-ins.

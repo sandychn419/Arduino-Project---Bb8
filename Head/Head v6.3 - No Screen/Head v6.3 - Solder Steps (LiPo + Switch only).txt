@@ -1,0 +1,28 @@
+BB-8 HEAD v6.3 - THE ONLY SOLDERING (LiPo + switch). Everything else plugs together with Dupont jumpers.
+=====================================================================================================
+You need: soldering iron (~330 C), thin rosin-core solder, flush cutters, wire stripper, heat-shrink
+(2-3 mm, slide it on BEFORE soldering), multimeter. Parts: Winfox 803040 LiPo, 1x SS12D00 switch,
+XIAO ESP32S3, and 3 jumpers from the kit to make pigtails (1 red M-F 10 cm, 1 black M-F 10 cm, 1 black F-F 20 cm).
+Keep the XIAO UNPLUGGED from USB the whole time. Never let the bare LiPo wires touch each other.
+
+1. MAKE 3 PIGTAILS: cut each jumper ~6 cm from one end, keep the end with the housing you need:
+     red  with a MALE pin end   (-> amp V)      black with a MALE pin end (-> amp G)
+     black with a FEMALE end, ~15 cm long (-> mic L/R)
+   Strip 4 mm of the cut end, twist, tin.
+2. CUT THE LiPo PLUG ONE WIRE AT A TIME (never both together - the cutter would short the cell).
+   Cut the RED wire 1 cm behind the plug, slide heat-shrink on, tape the end; then do the BLACK wire.
+   Strip 4 mm, tin. Meter check: red = + (about 3.7-4.2 V red to black).
+3. SWITCH (SS12D00, 3 legs): LiPo RED -> MIDDLE leg (COM). Make a ~8 cm red wire (cut from a red jumper)
+   -> ONE OUTER leg. The other outer leg stays empty. Heat-shrink each leg.
+4. SPLICE S+ : twist + solder together  [switch outer-leg red wire] + [red wire ~9 cm to the XIAO]
+              + [red MALE pigtail]. Heat-shrink.
+5. SPLICE S- : twist + solder together  [LiPo BLACK] + [black wire ~9 cm to the XIAO]
+              + [black MALE pigtail] + [black FEMALE pigtail]. Heat-shrink.
+6. XIAO BAT PADS (back side, end AWAY from the USB-C): tin each pad briefly (1-2 s, don't overheat),
+   then solder:  S+ wire -> BAT+   and   S- wire -> BAT-  (BAT- is the pad nearer the USB end;
+   check the silkscreen / Seeed pinout photo before soldering). One wire per pad.
+   Leave the wires flat along the board: the retainer finger passes 3 mm above them.
+7. CHECK before plugging anything else: switch OFF -> 0 V at S+ vs S-. Switch ON -> 3.7-4.2 V,
+   red pigtail = +. No continuity between BAT+ and BAT- with the switch OFF.
+8. Charging: plug USB-C into the XIAO with the switch ON (the charger reaches the cell only through the
+   switch). The XIAO's charge LED shows charging. Turn OFF to store.

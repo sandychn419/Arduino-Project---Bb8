@@ -1,0 +1,46 @@
+BB-8 Drive Chassis - Battery Tray v2 + L298N Bracket v2   (Nov 4, 2026)
+=====================================================================
+Old files are untouched. Print both new parts from:
+  Drive Chassis - Reprint Tray + Bracket v2.3mf
+  (Bambu PLA Basic, P1S 0.4 mm, Textured PEI, 0.2 mm layers, 3 walls, 25% gyroid,
+   no supports, 3 mm brim)  ->  about 1 h 00 min, about 30 g
+The STLs are already laid flat, ready to print.
+
+BATTERY TRAY v2 - more room for the 9V snaps
+--------------------------------------------
+Problem: the two M3 screws that hold the tray to the keel sit in the back wall,
+and the batteries were pushed back against a stop only 9.3 mm from that wall.
+The screw heads ate part of that, so the snap clips had almost no room.
+
+What changed:
+- The tray is 8 mm longer (62.5 -> 70.5 mm), toward the FRONT.
+- The battery stops moved forward 8 mm, so the space behind the batteries
+  (snap bay) is now 17.3 mm instead of 9.3 mm. Even with the screw heads
+  (~3 mm) in there, ~14 mm is left for the snap and its wires.
+- The wire exit notch in the back wall is wider (40 -> 48 mm) and 2 mm deeper.
+- Battery pockets are the same size (26.5 x 48.8 mm each), same strap slots
+  (moved with the batteries).
+- The 2 keel screw holes are in EXACTLY the same place -> it bolts to your
+  existing printed Base with the same 2 M3 bolts + nuts.
+
+L298N BRACKET v2 - room for wires and a screwdriver
+---------------------------------------------------
+Problem: the board's edge was only 1.5 mm from the upright wall that bolts to
+the tower, so you couldn't get wires into the terminals on that side.
+
+What changed:
+- The L298N now sits 6 mm further back, so the gap between the board edge and
+  the wall is 7.5 mm (was 1.5 mm). The plate is 6 mm longer to carry it.
+- A notch (8 mm wide, 16 mm deep) is cut in the top middle of that wall, between
+  the two bolts, so wires and a small screwdriver can reach the terminals.
+- A new wire slot (8 x 8 mm) through the plate in that gap, so the 9V and
+  UNO-GND wires can come up from underneath.
+- The 2 bolts into the tower are in EXACTLY the same place. The 4 board bolts
+  keep the same 36.6 mm square pattern, just 6 mm further back.
+Tip: mount the board with its 12V/GND/5V terminal block facing the wall/notch.
+     (6 mm was the most it could move and still keep 6 mm clearance to the shell.)
+
+Checks done (against the current Base, Deck, motors, wheels, UNO):
+- No part hits anything. Closest: tray-to-motor 3.1 mm, bracket-to-motor 2.2 mm
+  (same as before), batteries+15 mm snaps to motor 6.2 mm.
+- Everything stays 6 mm or more inside the ball shell.

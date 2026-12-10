@@ -1,0 +1,109 @@
+BB-8 - TT MOTOR TO VEX 2.75 in WHEEL ADAPTER  v2 (SLIM)      updated Dec 3, 2026
+==============================================================================
+WHAT CHANGED (Nov 18): the VEX wheel keeps its small 1/8 in square hole. Nothing
+gets pushed out. The adapter now has a thin 3.05 mm square KEY that slides
+straight through that 1/8 in (3.175 mm) hole. The cross-bolt holes are gone (an
+M3 bolt can't go through a 3 mm key). A small printed CLAMP COLLAR with one M3
+bolt + nut holds the wheel on instead.
+The round hub is the same 10.4 mm tall, so the wheel sits in exactly the same
+place as before (wheel centre 20.4 mm from the gearbox). Chassis lift stays about
+3 mm, so Mast Cap v8 still works with no change.
+
+WHAT CHANGED (Dec 3): the D-shaped hole that goes on the motor shaft was too
+tight - you could not pull the adapter off the motor. The hole is now 0.18 mm
+bigger on both measurements (5.78 mm diameter, 4.03 mm across the flats; was
+5.60 / 3.85) so it is a snug slip fit in PLA Basic. You should be able to push
+it on and pull it off by hand. The flat sides still drive the shaft, and the
+M3 set-bolt still clamps onto a flat, so it should not slip under torque. There
+is a slightly larger lead-in at the hole entrance, and a thin lip (21.8 mm
+across, 1.2 mm thick) on the motor-facing end so you can hook a fingernail or
+a flat screwdriver behind it. The VEX square key, the overall length, and the
+clamp collar are unchanged. No glue, no tape.
+
+If an OLD adapter is already stuck on a motor: loosen the set-bolt first, then
+twist gently while pulling. If it will not come, carefully pry with a flat
+screwdriver behind the adapter, against the motor body, not against the
+gearbox shaft.
+
+------------------------------------------------------------------------------
+1. PRINT  (Bambu P1S, 0.4 mm nozzle, PLA Basic, Textured PEI plate)
+------------------------------------------------------------------------------
+  "TT to VEX Wheel Adapter v2 - Print Ready (x2).3mf"
+     2 adapters + 2 clamp collars, about 30 min (30 min 22 s sliced), 8.6 g, no supports, no brim,
+     5 walls (the key comes out 100 % solid), 40 % infill.
+     The round hub goes on the plate and the key points up - already set.
+     The collar prints flat next to each adapter.
+  (Optional) "TT to VEX Adapter v2 - Fit Test Plate.3mf" - about 10 min, 1.1 g:
+     a short key + D-hole sample to check the fit first.
+  The same parts are also on the big plates (already updated).
+
+  Fit: the key should slide through the wheel's square hole by hand with no
+  wobble you can see. If it is too tight or too loose, tell me and I'll change it
+  by 0.05 mm.
+
+------------------------------------------------------------------------------
+2. PARTS  (for 2 wheels)
+------------------------------------------------------------------------------
+  2x  VEX 2.75 in wheel with the 1/8 in square hole (green 276-1496 traction)
+      Nothing is removed from the wheel. No VEX shaft needed.
+  M3 hardware (no glue, no tape):
+    2x  M3 x 8  bolt + 2x M3 nut   (set-bolt onto the motor shaft, 1 per adapter)
+    2x  M3 x 10 bolt + 2x M3 nut   (clamp collar, 1 per adapter)
+  Tools: 2.5 mm hex key, tweezers.
+
+------------------------------------------------------------------------------
+3. PUT IT TOGETHER  (same for both sides)
+------------------------------------------------------------------------------
+  Step 1 - Take the old yellow wheel off the motor.
+  Step 2 - Drop an M3 nut into the slot on the round (bottom) face of the adapter.
+           Start the M3 x 8 bolt 1-2 turns into it from the side hole.
+  Step 3 - Fit and remove (new, looser bore):
+           1. Line up the D-hole with the shaft (the side bolt must face a FLAT).
+              The motor end (the end with the thin lip) goes on first. It should
+              slide on by hand; do not hammer it. Leave a paper-thin gap to the
+              yellow gearbox, then tighten the M3 x 8 firmly (don't crank - it's
+              PLA).
+           2. To take it off: undo the M3 x 8 first, then pull on the lip while
+              giving the adapter a gentle twist. It should come off by hand.
+           3. If it sticks, hook a flat screwdriver behind the lip and pry
+              against the motor body, not against the gearbox shaft.
+  Step 4 - Slide the wheel onto the thin square key, through the wheel's own
+           1/8 in hole, until it sits on the round hub.
+  Step 5 - Put an M3 nut in the hex pocket of the clamp collar. Slide the collar
+           onto the key tip until it touches the wheel. Put the M3 x 10 bolt
+           through the collar into the nut and tighten until the slit closes and
+           the collar grips the key. Snug, not hard.
+  Step 6 - Spin the wheel by hand: it must not touch the chassis.
+
+  Why the wheel can't fall off: the collar holds it when the robot is out of the
+  ball. Inside the ball, the shell pushes each tilted wheel toward the motor, and
+  there is no room for the wheel to slide outward anyway.
+
+------------------------------------------------------------------------------
+4. HOW STRONG IS IT (honest)
+------------------------------------------------------------------------------
+  A 3 mm plastic key is the weak spot. It has to be that thin to fit the 1/8 in
+  hole.
+  - Normal driving: about 1.5-2.5x stronger than needed. Fine.
+  - Wheel jammed while the motor pushes at full power (stall, ~0.8 kgf-cm): about
+    1.0-1.3x. It might snap. If a wheel gets stuck, stop the motors quickly.
+  - It is printed standing up, which is the best way. Printing it on its side is
+    only ~10-15 % stronger (Bambu's own PLA Basic data) and needs supports under
+    the round hub, so it isn't worth it.
+  - Spare: each adapter is about 4 g and 15 min, so print an extra.
+  - Stronger option if it ever breaks: press a short piece of VEX 1/8 in steel
+    shaft into a new adapter. Steel won't break, but the shaft needs an ~8 mm deep
+    socket, so the wheel would sit ~9 mm further out. The chassis would ride
+    1.3-3 mm higher than now and Mast Cap v8 would rub the shell (it would need
+    another redesign). So the printed key is the plan for now.
+
+------------------------------------------------------------------------------
+5. KEY SIZES
+------------------------------------------------------------------------------
+  Hub: 19 mm round, 10.4 mm tall, plus a 21.8 mm x 1.2 mm pry lip at the motor end.
+       D-hole 5.78 / 4.03 mm (was 5.60 / 3.85), 9.6 deep + 0.8 floor, 0.8 mm lead-in.
+  Key: 3.05 mm square (wheel hole 1/8 in = 3.175 mm), 0.3 mm corner chamfers,
+       28.05 mm long, 0.5 mm root fillet, tapered tip.
+       Assumes the wheel hub is 19.05 mm (0.75 in) long, the same as the tyre.
+  Collar: 16.5 x 10 x 7.5 mm, 3.25 mm square hole, 0.8 mm slit, M3 x 10 + nut.
+  Whole adapter 38.45 mm tall.

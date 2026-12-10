@@ -1,0 +1,49 @@
+BB-8 BODY - WIRING CHECKLIST  (Drive Chassis, code: Bb8 app/BB8_Drive)
+Diagram: Body - Wiring Schematic (Tinkercad style).png
+Pins below are exactly the ones in BB8_Drive/config.h. Current setup: TWO 9 V batteries, NO switch.
+
+BEFORE YOU START
+  [ ] Both 9 V batteries UNCLIPPED.
+  [ ] On the L298N: PULL OFF the two jumpers on ENA and ENB (keep them in a bag).  KEEP the 5V-EN jumper ON
+      (the one next to the blue power terminal).
+  [ ] Control wires: male-female jumpers, female end on the L298N pin, male end into the UNO header.
+  [ ] Screw terminals: strip ~6 mm, twist, push in, tighten, tug-test.
+
+MOTORS  (L298N screw terminals)
+ #  FROM                         TO                           WIRE
+ 1  Right TT motor, lead 1       L298N OUT1                   red
+ 2  Right TT motor, lead 2       L298N OUT2                   black
+ 3  Left TT motor, lead 1        L298N OUT3                   red
+ 4  Left TT motor, lead 2        L298N OUT4                   black
+
+POWER
+ 5  9V #1 (MOTORS) snap red +    L298N 12V terminal           red
+ 6  9V #1 (MOTORS) snap black -  L298N GND terminal           black
+ 7  UNO GND (power header)       L298N GND terminal (same)    black   <- COMMON GROUND, REQUIRED
+ 8  9V #2 (ARDUINO) snap red +   UNO VIN (power header)       red
+ 9  9V #2 (ARDUINO) snap black - UNO GND (other GND pin)      black
+    L298N 5V terminal: leave EMPTY. UNO barrel jack: not used. UNO 5V / 3.3V pins: not used.
+
+CONTROL SIGNALS  (UNO digital header -> L298N control header)
+10  UNO pin 5  (PWM ~)           L298N ENA   (right speed)    yellow
+11  UNO pin 4                    L298N IN1                    orange
+12  UNO pin 7                    L298N IN2                    green
+13  UNO pin 6  (PWM ~)           L298N ENB   (left speed)     purple
+14  UNO pin 8                    L298N IN3                    blue
+15  UNO pin 12                   L298N IN4                    pink
+
+TURN ON / OFF  (there is no switch)
+  ON : clip 9V #2 (Arduino) first, then 9V #1 (motors).
+  OFF: unclip 9V #1 (motors) first, then 9V #2.
+
+FIRST TEST
+  [ ] Wheels off the ground. Clip both batteries. The UNO LED matrix scrolls its address.
+  [ ] Connect the app, push forward gently. A wheel turns backwards -> swap that motor's two wires
+      (OUT1<->OUT2 or OUT3<->OUT4), or set INVERT_RIGHT / INVERT_LEFT to true in config.h.
+  [ ] Wheels hum but don't turn at low speed -> raise MIN_PWM (90 -> ~110) in config.h.
+  [ ] Nothing moves at all -> check wire 7 (common ground) and that ENA/ENB jumpers are off.
+
+BATTERY NOTE
+  A 9 V PP3 holds ~400-600 mAh and sags hard under motor current; the L298N also loses ~2 V. Expect
+  roughly 15-40 min of driving with fading speed on 9V #1. Carry spares, or later upgrade the motor
+  battery to 6x AA (or a 2S LiPo) into the same 12V/GND terminal - no code change.
